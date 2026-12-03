@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Pulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly monthly briefing, clear enough for non-technical readers
+   IDEA: a newsletter you can operate, flipping each industry from "before AI" to "with AI"
+   PICTURE: three industry lanes with a pulse running through them; the process switch is the centerpiece
+   COLOUR and TYPE: portfolio navy #14263f and teal #0f8b80 on white, one warm accent; Lato
+   LAYOUT: masthead band, glance cards, tabbed industry desk, timeline, quiz, sources */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1724);--alt:light-dark(#f2f5f8,#132033);--ink:light-dark(#1d2733,#e6edf5);--muted:light-dark(#566476,#9fb0c4);--navy:light-dark(#14263f,#0a1320);--teal:light-dark(#0f8b80,#2fc3b4);--warm:light-dark(#d9572b,#ff8a5c);--line:light-dark(#dfe5ec,#26364c);--card:light-dark(#ffffff,#16263b);--soft:light-dark(#e6f4f2,#123433)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Lato,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:900}
+h3{font-size:19px;font-weight:900}
+p{margin:0 0 12px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--alt)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{background:var(--navy);color:#fff;padding:clamp(30px,5vw,70px) max(5vw,16px) clamp(24px,4vw,48px)}
+.mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{color:#8fd8cf;font-weight:700;font-size:14px;margin-bottom:10px}
+.mast h1{font-size:clamp(36px,5.4vw,56px);font-weight:900;margin-bottom:14px}
+.mast p{color:#cdd8e6;max-width:58ch}
+.by{font-size:13.5px;color:#9fb0c4;margin-top:16px}
+.lanes{width:100%;aspect-ratio:5/4;max-height:380px}
+.pulse{stroke-dasharray:14 900;animation:run 3.2s linear infinite}
+@keyframes run{from{stroke-dashoffset:920}to{stroke-dashoffset:0}}
+@media(max-width:760px){.mast .wrap{grid-template-columns:1fr}.lanes{max-height:260px}}
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div>
+      <div class="kick">The AI Pulse · December 2026 edition</div>
+      <h1>Search, Scrubs &amp; Steering Wheels</h1>
+      <p>In November, AI stopped just answering and started acting. It finished purchases inside search answers, filed insurance paperwork for hospitals, and drove paying passengers around the clock. This newsletter shows how that is changing the way businesses work and decide, in three industries.</p>
+      <p class="by">By Sai Vivek Reddy Donthala · Portfolio Artifact 5 · AIML-500, Indiana Wesleyan University</p>
+    </div>
+    <svg class="lanes" viewBox="0 0 400 320" role="img" aria-label="Three lanes, search, healthcare and transportation, with a pulse line running through each">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#25507a"/></linearGradient>
+      </defs>
+      <g font-family="Lato,sans-serif" font-weight="700" font-size="13" fill="#cdd8e6">
+        <rect x="10" y="20" width="380" height="76" rx="14" fill="url(#g1)"/>
+        <rect x="10" y="122" width="380" height="76" rx="14" fill="url(#g1)"/>
+        <rect x="10" y="224" width="380" height="76" rx="14" fill="url(#g1)"/>
+        <text x="26" y="44">Search</text><text x="26" y="146">Healthcare</text><text x="26" y="248">Transportation</text>
+      </g>
+      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 72 H120 l12 -18 l14 30 l12 -12 H374" stroke="#3d5f86"/>
+        <path d="M26 174 H160 l10 -22 l14 36 l10 -14 H374" stroke="#3d5f86"/>
+        <path d="M26 276 H200 l12 -16 l14 28 l12 -12 H374" stroke="#3d5f86"/>
+        <path class="pulse" d="M26 72 H120 l12 -18 l14 30 l12 -12 H374" stroke="#8fd8cf"/>
+        <path class="pulse" style="animation-delay:-1s" d="M26 174 H160 l10 -22 l14 36 l10 -14 H374" stroke="#8fd8cf"/>
+        <path class="pulse" style="animation-delay:-2s" d="M26 276 H200 l12 -16 l14 28 l12 -12 H374" stroke="#ff8a5c"/>
+      </g>
+      <g fill="#ffffff">
+        <circle cx="352" cy="72" r="16" fill="#0f8b80"/><path d="M345 72 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/>
+        <circle cx="352" cy="174" r="16" fill="#0f8b80"/><path d="M352 165 v18 M343 174 h18" stroke="#fff" stroke-width="3"/>
+        <circle cx="352" cy="276" r="16" fill="#d9572b"/><path d="M343 279 h18 l-3 -8 h-12 z" fill="#fff"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;padding:8px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--alt)}
+@media(max-width:900px){.nav{position:static}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <a href="#glance">At a glance</a><a href="#desk">Industry desk</a><a href="#numbers">The numbers</a><a href="#timeline">November timeline</a><a href="#quiz">Quick quiz</a><a href="#bottom">Bottom line</a><a href="#sources">Sources</a><a href="https://gitvicky97.github.io/vivekdonthala.github.io/">← Portfolio</a>
+</div></nav>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.gc .tag{font-weight:900;color:var(--teal);font-size:14px}
+.gc b{font-size:18px;line-height:1.25}
+.gc button{margin-top:auto;align-self:flex-start;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--teal);background:transparent;color:var(--teal);font-weight:700}
+.gc button:hover{background:var(--soft)}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band" id="glance"><div class="wrap">
+  <h2>This month at a glance</h2>
+  <p class="muted" style="margin-top:8px;max-width:70ch">As a business intelligence analyst, I help people make decisions from data. So for each industry I asked one question: how is AI changing the way companies operate and decide right now?</p>
+  <div class="cards">
+    <div class="gc"><span class="tag">Search &amp; information</span><b>Answers you can buy from</b><span class="muted">Google AI Mode, Perplexity and ChatGPT are turning a search into a conversation that can finish the task.</span><button data-go="search">Open the search desk</button></div>
+    <div class="gc"><span class="tag">Healthcare</span><b>AI takes on the paperwork</b><span class="muted">Google Cloud, Eko Health and Hippocratic AI target insurance approvals, documentation and early detection.</span><button data-go="health">Open the health desk</button></div>
+    <div class="gc"><span class="tag">Transportation</span><b>Robotaxis go 24/7</b><span class="muted">Tesla, Zoox, Uber with Nuro and Lucid, and Waymo raced to cover more ground, and hit some speed bumps.</span><button data-go="transport">Open the transport desk</button></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 18px}
+.tab{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.desk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.news{margin:0;padding-left:18px}.news li{margin-bottom:10px}
+.flow{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;background:var(--alt);border-radius:12px;padding:11px 12px;animation:pop .35s ease both}
+.flow li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--muted);color:var(--bg)}
+.flow.ai li::before{background:var(--teal);color:#fff}
+.flow li span{display:block;font-size:13.5px;color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.meter{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.meter b{font-size:22px;display:block;color:var(--teal)}
+.spot{margin-top:22px}
+.spot .seg{margin:10px 0 12px}
+.spotbody{background:var(--soft);border-radius:12px;padding:16px;min-height:96px}
+@media(max-width:860px){.desk{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="desk"><div class="wrap">
+  <h2>The industry desk</h2>
+  <p class="muted" style="margin-top:8px;max-width:70ch">Pick an industry. Then flip the switch to see how the business process works before AI and with AI, and choose a plain-English or technical explanation.</p>
+  <div class="tabs" role="tablist" aria-label="Industry">
+    <button class="tab" role="tab" id="t-search" data-k="search">Search</button>
+    <button class="tab" role="tab" id="t-health" data-k="health">Healthcare</button>
+    <button class="tab" role="tab" id="t-transport" data-k="transport">Transportation</button>
+  </div>
+  <div class="desk">
+    <div class="panel">
+      <h3 id="dTitle"></h3>
+      <p class="muted small" id="dSub" style="margin-top:6px"></p>
+      <h3 style="font-size:16px;margin:14px 0 8px">What's new this month</h3>
+      <ul class="news" id="dNews"></ul>
+      <div class="row" style="margin-top:16px"><h3 style="font-size:16px">Explain it</h3>
+        <div class="seg" role="group" aria-label="Explanation level"><button data-lvl="plain" aria-pressed="true">Plain English</button><button data-lvl="tech" aria-pressed="false">Technical</button></div></div>
+      <p id="dExplain"></p>
+    </div>
+    <div class="panel">
+      <div class="row"><h3 id="fTitle">How the process works</h3>
+        <div class="seg" role="group" aria-label="Process view"><button data-mode="before" aria-pressed="false">Before AI</button><button data-mode="ai" aria-pressed="true">With AI</button></div></div>
+      <ol class="flow ai" id="dFlow"></ol>
+      <div class="meter" id="dMeter"></div>
+    </div>
+  </div>
+  <div class="panel spot">
+    <h3 id="sTitle"></h3>
+    <div class="seg" role="group" aria-label="Spotlight view"><button data-sp="what" aria-pressed="true">What it is</button><button data-sp="impact" aria-pressed="false">Impact</button><button data-sp="future" aria-pressed="false">Future potential</button><button data-sp="take" aria-pressed="false">My take</button></div>
+    <div class="spotbody" id="sBody" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.chart h3{font-size:17px;margin-bottom:12px}
+.bar{margin:10px 0}
+.bar .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bar .lab b{white-space:nowrap}
+.track{height:14px;background:var(--alt);border-radius:7px;overflow:hidden;margin-top:5px}
+.fill{height:100%;border-radius:7px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.src{font-size:13px;color:var(--muted);margin-top:auto;padding-top:12px}
+.chart .seg{align-self:flex-start;margin-bottom:6px}
+@media(max-width:960px){.charts{grid-template-columns:1fr}}
+</style>
+<section class="band" id="numbers"><div class="wrap">
+  <h2>The numbers behind the shift</h2>
+  <div class="charts">
+    <div class="chart"><h3>AI answers get fewer clicks</h3>
+      <div id="c1"></div>
+      <p class="small" style="margin-top:8px">Fewer clicks means businesses must compete to be the source an AI cites, not just the top link.</p>
+      <p class="src">Click-through rate in one small ten-site check, Dec 1, 2026 (N. Elimelech, via Keywords Everywhere). Not a benchmark.</p></div>
+    <div class="chart"><h3>Healthcare wants AI, and patients want a say</h3>
+      <div id="c2"></div>
+      <p class="src">Surveys reported by Healthcare IT Today, Nov 1 and Nov 15, 2026.</p></div>
+    <div class="chart"><h3>Tesla Robotaxi service area (sq mi)</h3>
+      <div class="seg" role="group" aria-label="Tesla service area period"><button data-ta="before" aria-pressed="false">Before</button><button data-ta="after" aria-pressed="true">After</button></div>
+      <div id="c3"></div>
+      <p class="small" style="margin-top:8px" id="c3note"></p>
+      <p class="src">Robotaxi Tracker, Nov 18, 2026. Houston Oct 26, Austin Nov 9, Miami Nov 16.</p></div>
+  </div>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 16px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--c);border:3px solid var(--bg)}
+.tl .d{font-weight:900;white-space:nowrap;margin-right:8px}
+.tl .ind{font-size:12.5px;font-weight:700;color:var(--c);margin-left:6px;white-space:nowrap}
+</style>
+<section class="band alt" id="timeline"><div class="wrap">
+  <h2>November, day by day</h2>
+  <div class="chips" role="group" aria-label="Filter timeline">
+    <button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="search" aria-pressed="false">Search</button><button class="chip" data-f="health" aria-pressed="false">Healthcare</button><button class="chip" data-f="transport" aria-pressed="false">Transportation</button>
+  </div>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.quiz{max-width:760px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt.right{border-color:var(--teal);background:var(--soft)}
+.opt.wrong{border-color:var(--warm)}
+.fb{margin-top:12px;font-size:15px}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:8px 18px;border-radius:10px;border:0;background:var(--navy);color:#fff;font-weight:700}
+.btn[disabled]{opacity:.45;cursor:default}
+</style>
+<section class="band" id="quiz"><div class="wrap quiz">
+  <h2>Quick quiz: were you paying attention?</h2>
+  <div class="q" id="qbox" aria-live="polite"></div>
+</div></section>
+
+<style>
+.bottom{background:var(--navy);color:#e6edf5}
+.bottom h2{color:#fff}
+.bottom p{max-width:72ch;color:#cdd8e6;font-size:17px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.three div{border:1px solid #2d4566;border-radius:14px;padding:16px}
+.three b{color:#8fd8cf;display:block;margin-bottom:4px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+</style>
+<section class="band bottom" id="bottom"><div class="wrap">
+  <h2>The bottom line: AI moved from answering to acting</h2>
+  <div class="three">
+    <div><b>Search</b>Assistants now finish purchases, so brands compete to be cited, not clicked.</div>
+    <div><b>Healthcare</b>Agents file insurance requests with citations, so staff review instead of retyping.</div>
+    <div><b>Transportation</b>Driverless fleets run around the clock, so planning shifts from drivers to cars and maps.</div>
+  </div>
+  <p>For businesses that means faster decisions and lower costs, and new questions about who is accountable when the AI gets it wrong. The organizations that benefit most will pair AI's speed with clear rules, human oversight, and data they can trust.</p>
+  <p style="margin-top:14px">See you next month,<br><b style="color:#fff">Vivek</b></p>
+</div></section>
+
+<style>
+.refs{columns:2 340px;column-gap:32px;font-size:14px}
+.refs p{break-inside:avoid;overflow-wrap:anywhere;margin-bottom:10px}
+.refs a{color:var(--teal)}
+</style>
+<section class="band" id="sources"><div class="wrap">
+  <h2 style="margin-bottom:16px">Sources</h2>
+  <div class="refs">
+    <p>Fortune. (2026, November 10). Google launches Gemini for healthcare, and hospitals like Northwell hope it brings down your medical bill. <a href="https://fortune.com/2026/11/10/google-gemini-for-healthcare-and-hospitals-northwell-medical-costs-affordability-insurance/">fortune.com</a></p>
+    <p>Google Cloud. (2026, November 10). Google Cloud launches Gemini for healthcare [Press release]. <a href="https://www.googlecloudpresscorner.com/2026-11-10-Google-Cloud-Launches-Gemini-for-Healthcare">googlecloudpresscorner.com</a></p>
+    <p>Healthcare IT Today. (2026, November 1). Bonus features: 91% of patients want their permission required when AI is used for diagnosis. <a href="https://www.healthcareittoday.com/2026/11/01/bonus-features-november-1-2026-91-of-patients-want-their-permission-required-when-ai-is-used-for-diagnosis-64-of-providers-plan-to-deploy-ai-for-claims-and-denials-management-pl/">healthcareittoday.com</a></p>
+    <p>Healthcare IT Today. (2026, November 15). Bonus features: 69% of healthcare pros want their orgs to use more AI. <a href="https://www.healthcareittoday.com/2026/11/15/bonus-features-november-15-2026-69-or-healthcare-pros-want-their-orgs-to-use-more-ai-38-of-patients-are-comfortable-using-ai-to-schedule-appointments-plus-36-more-stories/">healthcareittoday.com</a></p>
+    <p>Health IT Answers. (2026, November 5). Health IT business news. <a href="https://www.healthitanswers.net/health-it-business-news-november-5-2026/">healthitanswers.net</a></p>
+    <p>HealthcareNOWradio. (2026). Health IT product news report November 2026. <a href="https://www.healthcarenowradio.com/health-it-product-news-report-november-2026/">healthcarenowradio.com</a></p>
+    <p>Keywords Everywhere. (2026). Google AI Mode tracker 2026. <a href="https://keywordseverywhere.com/news/google-ai-mode/">keywordseverywhere.com</a></p>
+    <p>Dealroom. (2026, November). Perplexity crosses $1B annual run rate. <a href="https://dealroom.co/news/173438-perplexity-crosses-1b-annual-run-rate/">dealroom.co</a></p>
+    <p>Digital Trends. (2026, November). Perplexity's new AI coworkers can take over your workload. <a href="https://digitaltrends.com/cool-tech/perplexitys-new-ai-coworkers-can-take-over-your-workload-but-they-dont-come-cheap">digitaltrends.com</a></p>
+    <p>Search Engine Roundtable. (2026, November 23). ChatGPT product results may now be influenced by OpenAI partnerships. <a href="https://seroundtable.com/chatgpt-product-results-may-be-influenced-by-openai-partnerships-42588.html">seroundtable.com</a></p>
+    <p>Robotaxi Tracker. (2026, November 18). Robotaxi news. <a href="https://robotaxitracker.com/news">robotaxitracker.com</a></p>
+    <p>Smart Cities Dive. (2026, November 24). Robotaxis: The latest developments. <a href="https://www.smartcitiesdive.com/news/robotaxi-waymo-motional-zoox-tesla-uber-lyft/759895/">smartcitiesdive.com</a></p>
+  </div>
+</div></section>
+
+<script>
+{
+const D={
+search:{title:"Search: from ten blue links to answers",sub:"Google AI Mode · Perplexity · ChatGPT",
+news:[["Nov 12–23","Google made Gemini 4 Hydrogen the default model in AI Mode, connected Albertsons, Safeway, Target, Experian and H&R Block to it in the U.S., and linked Google Wallet so answers can use your own receipts and passes."],["Early Nov","Google's direct checkout in AI Mode reached Canada, so shoppers can buy from brands like lululemon with Google Pay while the retailer stays the seller."],["Nov 4–16","Perplexity launched Teammates, always-on AI agents that keep working on tasks and check in only when a decision is needed, and said it crossed a $1 billion annual revenue run rate."],["Nov 23","OpenAI removed the line saying ChatGPT's product results are not influenced by its partnerships."]],
+plain:"Instead of giving you a list of websites to visit, the search box now reads them for you, compares the options, and can even complete the purchase. For a business, that means customers may never visit your website, so being the source the AI trusts matters more than being the top link.",
+tech:"AI Mode fans a query out into many sub-searches, grounds a large language model's answer in retrieved pages, and cites them. Connected apps and checkout protocols let the model call partner systems (retailer catalogs, Wallet data, payments) as tools, turning retrieval-augmented generation into an agent that completes transactions.",
+before:[["Type keywords","Guess the right words"],["Scan ten blue links","Ads and results mixed together"],["Open several store sites","Each with its own layout"],["Compare prices yourself","Tabs, notes, maybe a spreadsheet"],["Check out on the store's site","Create an account, enter payment"]],
+ai:[["Ask a question in plain language","Follow-up questions keep the context"],["AI compares options with citations","Prices, reviews and specs in one answer"],["Buy inside the answer","Retailer stays the seller of record"]],
+mb:[["5","steps"],["Many","sites visited"]],ma:[["3","steps"],["0–1","sites visited"]],
+spot:{t:"Use case spotlight: buying inside the answer",what:"An AI search assistant that compares products and completes checkout without the shopper visiting the store's website.",impact:"Faster purchases for customers and a new sales channel for retailers. But publishers and smaller brands lose website visits, ad views, and the customer data that came with them.",future:"Expect \"AI visibility\" to become a marketing metric like search rankings are today, and expect regulators to watch closely. Turkey's competition authority opened an investigation into Google's AI Overviews and AI Mode on November 2.",take:"The trust question is the one to watch. When answers can be shaped by ads or partnerships, users need clear labels to know what is a recommendation and what is a paid placement."}},
+health:{title:"Healthcare: AI takes on the paperwork",sub:"Google Cloud · Eko Health · Hippocratic AI · OhMD",
+news:[["Nov 10","Google Cloud launched Gemini for Healthcare, an AI agent that connects to Epic and Oracle Health records plus billing and insurance tools, and acts across them. It cites a source for each finding. Launch customers include HCA Healthcare, Northwell Health, Optum, Highmark Health and Stanford School of Medicine."],["November","Eko Health launched the CORE 300, an FDA-cleared AI stethoscope built to help any healthcare professional detect heart and lung disease earlier."],["Early Nov","Hippocratic AI released Polaris 6 Ultra for AI agents that talk with patients, and OhMD launched Outcomes, which builds voice and text agents from a goal described in plain language."]],
+plain:"Clinicians lose nearly 28 hours a week to documentation and admin work. These tools let an AI gather the records, fill in the insurance forms, and show its evidence, so a person only has to check and approve instead of retyping everything.",
+tech:"Gemini for Healthcare combines task 'skills' (records synthesis, coverage review, benefit determination), read-only EHR connectors, FHIR and eligibility integrations, and a governance layer with access controls, audit logs and verifiable citations. It supports models from Google, Anthropic and OpenAI and routes routine admin tasks to lower-cost models.",
+before:[["Staff reads the patient chart","Searching notes by hand"],["Looks up the insurer's rules","Different portal for each payer"],["Fills in the request form","Copying data between systems"],["Attaches evidence and submits","Often by portal or fax"],["Waits, then fixes denials","Back-and-forth delays care"]],
+ai:[["Agent pulls records from the EHR","Epic or Oracle Health, read-only"],["Matches the insurer's coverage rules","Using benefit and policy data"],["Drafts the request with citations","Every finding linked to its source"],["A person reviews and approves","Human stays in the loop"]],
+mb:[["5","manual steps"],["~28 hrs","admin per week"]],ma:[["4","steps, 1 human"],["Cited","evidence"]],
+spot:{t:"Use case spotlight: AI-assisted prior authorization",what:"Before many treatments, a provider must get the insurer's approval. AI agents now gather the patient's records, match them to the insurer's coverage rules, and draft the request with supporting evidence.",impact:"Less staff time per request, fewer back-and-forth denials, and patients waiting less for care. Administrative costs are an estimated 25% to 35% of U.S. healthcare spending, so even small gains add up.",future:"The next step is AI handling the full journey from registration to claims. The limit is trust: 91% of patients in one survey want to give permission before AI is used in a diagnosis.",take:"The citation feature is the key design choice. In healthcare, an AI that shows its evidence is one a clinician can check, and that is what makes it usable."}},
+transport:{title:"Transportation: robotaxis go 24/7",sub:"Tesla · Zoox (Amazon) · Uber with Nuro and Lucid · Waymo",
+news:[["Nov 11–19","Tesla's Robotaxi began running 24 hours a day in all eight cities it serves, grew its Houston, Austin and Miami areas by 428 square miles in three weeks, and started public Cybercab rides in Dallas."],["Nov 16","Zoox robotaxis in Las Vegas became bookable through the Uber app at no extra cost. Zoox also started driving its steering-wheel-free vehicle in Atlanta."],["Nov 24","Uber, Lucid and Nuro began driverless testing in the Bay Area. Uber expects about 700 robotaxis on its platform by year's end."],["November","Waymo hit speed bumps: California barred its driverless cars from state freeways, and federal regulators opened a review of its school-bus software recall covering 2,895 vehicles."]],
+plain:"Without a driver, a car can work around the clock. So ride companies stop asking how many drivers they have and start asking how many cars they need, where to put them, and how much of the map their software can safely cover.",
+tech:"Robotaxis combine perception (cameras, and for Waymo and Zoox, lidar and radar), prediction and planning models with high-definition maps of a geofenced service area. Expanding an area means validating the driving software on new roads, then dispatch systems balance fleet supply and demand in real time across providers.",
+before:[["Recruit and onboard drivers","Background checks, training"],["Schedule driver shifts","Hours limited by people"],["Match riders to available drivers","Coverage gaps at night"],["Pay per ride to the driver","Labor is the biggest cost"]],
+ai:[["Size the fleet from demand data","Cars, not shifts"],["Run 24/7 inside a mapped area","Tesla now 24/7 in eight cities"],["Dispatch across providers in one app","Uber offers Zoox, Waymo and more"],["Grow the map as safety allows","Regulators can pause it"]],
+mb:[["4","steps"],["Shift","limited hours"]],ma:[["24/7","service"],["+428","sq mi (Tesla, 3 wks)"]],
+spot:{t:"Use case spotlight: driverless ride-hailing",what:"Fully driverless taxis booked through an app, run by companies like Tesla, Zoox and Waymo, often through partners like Uber.",impact:"Round-the-clock service, data-driven fleet planning, and a lower cost per ride over time. Airports, cities and event venues are starting to plan for robotaxi pickups.",future:"More cities and highways, and eventually delivery and logistics. Regulation is the brake pedal, as Waymo's freeway pause in California shows.",take:"Speed of expansion is not the same as safety. The companies that win long-term will be the ones that grow their maps only as fast as their safety record allows."}}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let st={k:"search",lvl:"plain",mode:"ai",sp:"what"};
+try{const s=JSON.parse(localStorage.getItem("pulse")||"{}");Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem("pulse",JSON.stringify(st))}catch(e){}};
+const press=(sel,attr,val)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute("aria-pressed",b.dataset[attr]===val));
+function render(){
+  const x=D[st.k];
+  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===st.k));
+  $("dTitle").textContent=x.title;$("dSub").textContent=x.sub;
+  $("dNews").innerHTML=x.news.map(n=>`<li><b>${esc(n[0])}.</b> ${esc(n[1])}</li>`).join("");
+  $("dExplain").textContent=st.lvl==="plain"?x.plain:x.tech;press("[data-lvl]","lvl",st.lvl);
+  const f=st.mode==="ai"?x.ai:x.before;$("dFlow").className="flow"+(st.mode==="ai"?" ai":"");
+  $("dFlow").innerHTML=f.map((s,i)=>`<li style="animation-delay:${i*70}ms"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join("");
+  $("fTitle").textContent=st.mode==="ai"?"How it works with AI":"How it worked before AI";press("[data-mode]","mode",st.mode);
+  $("dMeter").innerHTML=(st.mode==="ai"?x.ma:x.mb).map(m=>`<div><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join("");
+  $("sTitle").textContent=x.spot.t;$("sBody").textContent=x.spot[st.sp];press("[data-sp]","sp",st.sp);
+  save();
+}
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{st.k=t.dataset.k;render()}));
+document.querySelectorAll("[data-lvl]").forEach(b=>b.addEventListener("click",()=>{st.lvl=b.dataset.lvl;render()}));
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{st.mode=b.dataset.mode;render()}));
+document.querySelectorAll("[data-sp]").forEach(b=>b.addEventListener("click",()=>{st.sp=b.dataset.sp;render()}));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{st.k=b.dataset.go;render();$("desk").scrollIntoView()}));
+document.querySelector(".tabs").addEventListener("keydown",e=>{const ks=["search","health","transport"];let i=ks.indexOf(st.k);if(e.key==="ArrowRight")i=(i+1)%3;else if(e.key==="ArrowLeft")i=(i+2)%3;else return;st.k=ks[i];render();$("t-"+st.k).focus()});
+render();
+
+const bars=(el,rows,max,color)=>{el.innerHTML=rows.map(r=>`<div class="bar"><div class="lab"><span>${esc(r[0])}</span><b>${esc(r[2]||r[1]+"%")}</b></div><div class="track"><div class="fill" data-w="${r[1]/max*100}" style="background:${color}"></div></div></div>`).join("");};
+bars($("c1"),[["Classic web results",7.1],["AI answers (AI Mode and Overviews)",2.7]],8,"var(--teal)");
+bars($("c2"),[["Patients who want to give permission before AI is used in a diagnosis",91],["Healthcare pros who want their organization to use more AI",69],["Providers planning AI for claims and denials",64],["Patients comfortable booking appointments with AI",38]],100,"var(--teal)");
+const TA={before:[25,272,31],after:[254,442,59]},cities=["Houston","Austin","Miami"];
+function tesla(p){bars($("c3"),cities.map((c,i)=>[c,TA[p][i],TA[p][i]+" sq mi"]),460,"var(--warm)");press("[data-ta]","ta",p);
+  $("c3note").textContent=p==="after"?"428 square miles added in three weeks. Houston alone grew about ten times.":"Starting areas before the late-October to mid-November expansion.";grow($("c3"))}
+const grow=el=>requestAnimationFrame(()=>el.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"));
+document.querySelectorAll("[data-ta]").forEach(b=>b.addEventListener("click",()=>tesla(b.dataset.ta)));
+tesla("after");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){grow(e.target);io.unobserve(e.target)}}),{threshold:.3});
+[$("c1"),$("c2")].forEach(el=>io.observe(el));
+
+const T=[["Nov 2","search","Turkey's competition authority opens an investigation into Google's AI Overviews and AI Mode."],["Nov 4","search","Perplexity launches Teammates, always-on AI agents for Max subscribers."],["Nov 4","search","Google's direct checkout in AI Mode reaches Canada."],["Nov 6","transport","Federal regulators open a review of Waymo's school-bus software recall covering 2,895 vehicles."],["Nov 10","health","Google Cloud launches Gemini for Healthcare in preview."],["Nov 11","transport","Tesla Robotaxi runs 24 hours a day in all eight of its cities."],["Nov 12","search","Gemini 4 Hydrogen becomes the default model in Google AI Mode."],["Nov 13","transport","Zoox's steering-wheel-free robotaxi starts driving in Atlanta."],["Nov 15","health","Survey: 69% of healthcare pros want their organizations to use more AI."],["Nov 16","transport","Zoox robotaxis in Las Vegas become bookable in the Uber app."],["Nov 16","search","Perplexity says it crossed a $1 billion annual revenue run rate."],["Nov 19","transport","Tesla starts public Cybercab rides in Dallas."],["Nov 20","search","Albertsons, Safeway, Target, Experian and H&R Block connect to AI Mode."],["Nov 23","search","Google Wallet connects to Personal Intelligence in AI Mode; OpenAI changes ChatGPT shopping wording on partnerships."],["Nov 24","transport","Uber, Lucid and Nuro begin driverless testing in the Bay Area."]];
+const COL={search:"var(--navy)",health:"var(--teal)",transport:"var(--warm)"},NAME={search:"Search",health:"Healthcare",transport:"Transportation"};
+function tl(f){$("tl").innerHTML=T.filter(t=>f==="all"||t[1]===f).map(t=>`<li style="--c:${COL[t[1]]}"><span class="d">${esc(t[0])}</span>${esc(t[2])}<span class="ind">${NAME[t[1]]}</span></li>`).join("");press("[data-f]","f",f)}
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>tl(b.dataset.f)));
+tl("all");
+
+const Q=[{q:"What does Gemini for Healthcare show so clinicians can check its work?",o:["A confidence score only","A cited source for each finding","A video of its reasoning","Nothing; it decides on its own"],a:1,e:"It cites a source for each finding, so a clinician can verify it before approving."},
+{q:"In one small ten-site check, what click-through rate did AI answers get compared with classic web results?",o:["2.7% vs 7.1%","7.1% vs 2.7%","Both about 5%","AI answers got more clicks"],a:0,e:"AI answers earned 2.7% against 7.1% for web results, fewer than half the clicks."},
+{q:"Where can you book a Zoox robotaxi through the Uber app?",o:["Austin","Miami","Las Vegas","Atlanta"],a:2,e:"Since November 16, Zoox robotaxis in Las Vegas are bookable through Uber at no extra cost."},
+{q:"How many cities does Tesla's Robotaxi now run 24 hours a day in?",o:["Two","Five","Eight","Fifteen"],a:2,e:"Tesla said on November 11 that Robotaxi runs 24/7 in all eight cities it serves."}];
+let qi=0,score=0,answered=false;
+function quiz(){
+  if(qi>=Q.length){$("qbox").innerHTML=`<h3>You scored ${score} out of ${Q.length}</h3><p style="margin-top:8px">${score===Q.length?"Perfect. You're ready for next month's edition.":"Nice try. Flip through the industry desk and give it another go."}</p><div class="qnav"><span></span><button class="btn" id="again">Try again</button></div>`;$("again").onclick=()=>{qi=0;score=0;quiz()};return}
+  const x=Q[qi];answered=false;
+  $("qbox").innerHTML=`<div class="muted small">Question ${qi+1} of ${Q.length}</div><h3 style="margin-top:6px">${esc(x.q)}</h3><div class="opts">${x.o.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div><div class="qnav"><span class="muted small">Score: ${score}</span><button class="btn" id="next" disabled>${qi===Q.length-1?"See my score":"Next question"}</button></div>`;
+  $("qbox").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{if(answered)return;answered=true;const i=+b.dataset.i;
+    $("qbox").querySelectorAll(".opt")[x.a].classList.add("right");if(i!==x.a)b.classList.add("wrong");else score++;
+    $("fb").textContent=(i===x.a?"Correct. ":"Not quite. ")+x.e;$("next").disabled=false}));
+  $("next").addEventListener("click",()=>{qi++;quiz()});
+}
+quiz();
+}
+</script>
+</body>
+</html>
